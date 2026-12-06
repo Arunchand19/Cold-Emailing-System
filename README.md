@@ -59,6 +59,16 @@ npm run dev
 
 Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to `http://localhost:8000`.
 
+### Deploy to Render
+
+The root `render.yaml` configures one Render web service to install the backend and frontend dependencies, build the Vite app, and serve the frontend and API from the same origin. The root `.python-version` pins Python to 3.11.11 for compatibility with the pinned scientific Python packages.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect this repository, and apply the `render.yaml` configuration.
+3. After the deploy succeeds, open the service's `onrender.com` URL. The frontend and `/api` endpoints are served from that URL.
+
+The Blueprint uses Render's free web-service plan and SQLite. Free instances have an ephemeral filesystem, so accounts, profiles, and outreach data can be lost when the service restarts or redeploys. For durable production data, configure a persistent database and set `DATABASE_URL`; keep `SECRET_KEY` stable. Render generates `SECRET_KEY` for this Blueprint.
+
 ### Checks
 
 ```powershell

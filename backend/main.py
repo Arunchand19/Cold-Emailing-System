@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from pydantic import BaseModel
@@ -7,6 +8,7 @@ from typing import Optional, List, Literal
 from datetime import datetime, timedelta
 from jose import JWTError, jwt
 from passlib.context import CryptContext
+from pathlib import Path
 import os
 import re
 import secrets
@@ -475,3 +477,23 @@ def get_public_stats(db: Session = Depends(get_db)):
         "total_startups": db.query(Startup).count(),
         "total_founders": db.query(Founder).count(),
     }
+
+
+FRONTEND_DIST = Path(__file__).resolve().parent.parent / "frontend" / "dist"
+
+
+@app.get("/", include_in_schema=False)
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_frontend(full_path: str = ""):
+    if full_path == "api" or full_path.startswith("api/"):
+        raise HTTPException(404, "Not found")
+
+    frontend_root = FRONTEND_DIST.resolve()
+    requested_file = (frontend_root / full_path).resolve()
+    if requested_file.is_relative_to(frontend_root) and requested_file.is_file():
+        return FileResponse(requested_file)
+
+    index_file = frontend_root / "index.html"
+    if not index_file.is_file():
+        raise HTTPException(404, "Frontend build not found")
+    return FileResponse(index_file)
