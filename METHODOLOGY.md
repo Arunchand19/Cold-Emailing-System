@@ -1,4 +1,4 @@
-# ColdReach Methodology
+# Cold-Emailing Methodology
 
 ## 1. Approach
 
