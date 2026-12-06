@@ -1,6 +1,13 @@
-# ColdReach
+# Cold-Emailing System
 
-ColdReach is a local-first prototype for students and early-career candidates to discover Indian startup founders, understand why a startup may fit their background, draft personalized outreach, and track follow-ups.
+<img width="1917" height="912" alt="Screenshot 2026-12-06 114044" src="https://github.com/user-attachments/assets/2ec082d6-8b56-407a-a97c-b68f57ba8ce6" />
+<img width="1917" height="911" alt="Screenshot 2026-12-06 114104" src="https://github.com/user-attachments/assets/c7b2ffb8-cbd8-4568-ab27-17132b2cc157" />
+<img width="1917" height="902" alt="Screenshot 2026-12-06 114237" src="https://github.com/user-attachments/assets/279a4e01-5649-4e0e-8775-e8f6ec7e529f" />
+<img width="1917" height="908" alt="Screenshot 2026-12-06 114357" src="https://github.com/user-attachments/assets/638745e5-4b3c-4acd-a2c5-293e0c80c3ad" />
+
+
+
+Cold-Emailing is a local-first prototype for students and early-career candidates to discover Indian startup founders, understand why a startup may fit their background, draft personalized outreach, and track follow-ups.
 
 The app supports **one-at-a-time, user-confirmed Gmail compose**. Founder addresses are never guessed or prefilled: the user enters a public business contact they personally verified. ColdReach opens a Gmail compose window with the recipient, subject, and message filled in; it does not send email automatically. After sending in Gmail, the user can mark the outreach as sent.
 
